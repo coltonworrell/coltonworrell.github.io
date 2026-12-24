@@ -2,7 +2,7 @@
 	{
 		"id": "resilience",
 		"name": "Resilience",
-		"summary": "A bouncing-ball platformer about escaping a tiny planet's gravity. Plays in the browser.",
+		"summary": "A bouncing-ball platformer about escaping a tiny planet's gravity. Plays in the browser and on Android.",
 		"picture": "/assets/img/resilience-space.webp",
 		"pictureAlt": "The ball trailing light between platforms in space",
 		"source": "C:\\Git\\Resilience",
