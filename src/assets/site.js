@@ -42,6 +42,18 @@ for (const player of document.querySelectorAll('.player')) {
 		frame.allow = 'autoplay; fullscreen; gamepad; accelerometer; gyroscope; magnetometer; pointer-lock';
 		frame.allowFullscreen = true;
 		player.replaceChildren(frame);
+		// Not on iPhones, which cannot show part of a page full screen.
+		if (player.dataset.src === '/play/resilience/' && document.fullscreenEnabled) {
+			const full = document.createElement('button');
+			full.type = 'button';
+			full.className = 'button full';
+			full.textContent = 'Full screen';
+			full.addEventListener('click', async () => {
+				await frame.requestFullscreen();
+				frame.contentWindow.focus();
+			});
+			player.append(full);
+		}
 		frame.addEventListener('load', () => frame.contentWindow.focus());
 	});
 }
