@@ -12,7 +12,7 @@ Colton Worrell's project site: playable builds and downloads. Everything in this
 | --- | --- |
 | `src/pages/*.html` | One page each. The first line holds its title and address. |
 | `src/layout.html` | The frame around every page. |
-| `src/projects.json` | Every project, in tab order. `"gated": true` puts it on the Workshop page, behind the passkey. |
+| `src/projects.json` | Every project, in tab order. `"gated": true` puts it on the Workshop page, behind the passkey. `"alsoInWorkshop": true` gives a public project a second tab there, with the text of `src/projects/<id>.workshop.html`. |
 | `src/projects/<id>.html` | What a project's tab says. `{{play}}` and `{{downloads}}` mark where the build goes. |
 | `tools/publish.ps1` | Puts a project's new build on the site. |
 | `tools/collect/<id>.ps1` | Where that project's build comes from. |

@@ -69,7 +69,7 @@ const buildLine = ({ build }) => (build ? `<p class="note">${build.version ? `Ve
 const panel = (project) => `
 	<section class="panel" id="${project.id}" role="tabpanel" aria-labelledby="tab-${project.id}">
 		<h2>${escape(project.name)}</h2>
-		${read('src', 'projects', `${project.id}.html`)
+		${read('src', 'projects', project.text ?? `${project.id}.html`)
 			.replaceAll('{{play}}', () => playArea(project))
 			.replaceAll('{{downloads}}', () => downloadList(project))}
 		${buildLine(project)}
@@ -92,7 +92,10 @@ const isPublic = ({ gated }) => !gated;
 const parts = {
 	'project-tabs': () => tabs(projects.filter(isPublic), 'Projects'),
 	'project-cards': () => cards(projects.filter(isPublic)),
-	'workshop-tabs': () => tabs(projects.filter(({ gated }) => gated), 'Workshop'),
+	'workshop-tabs': () => tabs([
+		...projects.filter(({ gated }) => gated),
+		...projects.filter(({ alsoInWorkshop }) => alsoInWorkshop).map((project) => ({ ...project, text: `${project.id}.workshop.html` })),
+	], 'Workshop'),
 	year: () => String(new Date().getFullYear()),
 };
 
