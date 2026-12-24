@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Hivemind Skirmish</title>
+	<link rel="icon" href="favicon.ico">
+	<style>
+		html, body, #game { width: 100%; height: 100%; margin: 0; background: #231f20; overflow: hidden; }
+		#game canvas { display: block; }
+		.logo, .progress { position: absolute; left: 50%; top: 50%; translate: -50% -50%; }
+		.logo { width: 154px; height: 130px; background: url(progressLogo.Dark.png) center / contain no-repeat; }
+		.progress { width: 141px; height: 18px; margin-top: 90px; }
+		.empty, .full { height: 100%; }
+		.empty { float: right; background: url(progressEmpty.Dark.png) right / cover no-repeat; }
+		.full { float: left; background: url(progressFull.Dark.png) left / cover no-repeat; }
+	</style>
+	<script src="UnityProgress.js"></script>
+	<script src="UnityLoader.js"></script>
+</head>
+<body>
+	<div id="game"></div>
+	<script>UnityLoader.instantiate('game', 'PreGrading2.json', { onProgress: UnityProgress });</script>
+</body>
+</html>

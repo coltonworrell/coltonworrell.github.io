@@ -1,0 +1,49 @@
+# Builds the site and puts it online: after a push to master, and whenever tools/publish.ps1 uploads a new project build.
+name: Deploy site
+
+on:
+  push:
+    branches: [master]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - name: Fetch the project builds
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release download builds --dir incoming --pattern '*.build.json' --pattern '*.web.zip'
+          for about in incoming/*.build.json; do
+            id=$(basename "$about" .build.json)
+            mkdir -p "builds/$id"
+            mv "$about" "builds/$id/build.json"
+            if [ -f "incoming/$id.web.zip" ]; then unzip -q "incoming/$id.web.zip" -d "builds/$id/web"; fi
+          done
+      - name: Build the site
+        env:
+          SITE_DOWNLOADS: ${{ github.server_url }}/${{ github.repository }}/releases/download/builds
+        run: node tools/build.mjs
+      - uses: actions/configure-pages@v6
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: _site
+          include-hidden-files: true
+      - id: deployment
+        uses: actions/deploy-pages@v5

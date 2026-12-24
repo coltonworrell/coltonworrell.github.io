@@ -1,0 +1,86 @@
+[
+	{
+		"id": "resilience",
+		"name": "Resilience",
+		"summary": "A bouncing-ball platformer about escaping a tiny planet's gravity. Plays in the browser.",
+		"picture": "/assets/img/resilience-space.webp",
+		"pictureAlt": "The ball trailing light between platforms in space",
+		"source": "C:\\Git\\Resilience",
+		"publishOn": "build",
+		"play": {
+			"label": "Play Resilience",
+			"note": "About 27 MB to load. Best on a computer or a recent phone.",
+			"picture": "/assets/img/resilience-wide.webp",
+			"alt": "Resilience: a slimy green ball and the platforms it bounces between"
+		}
+	},
+	{
+		"id": "youtube-kid-filter",
+		"name": "YouTube Kid Filter",
+		"summary": "A browser extension that keeps AI-made videos, brain rot and content farms off a kid's YouTube.",
+		"picture": "/assets/img/kid-filter.webp",
+		"pictureAlt": "The extension's settings page",
+		"source": "C:\\Vibe Coded Apps\\YouTube Kid Filter\\YouTubeKidFilter",
+		"publishOn": "commit"
+	},
+	{
+		"id": "minecraft-party",
+		"name": "Minecraft Party",
+		"summary": "A server mod that strings 44 minigames into one party, with its own kart racer.",
+		"picture": "/assets/img/minecraft-party.webp",
+		"pictureAlt": "The launcher with its list of minigames and the round order",
+		"source": "D:\\CouchCoopLaunchers\\MinecraftPartyCouch",
+		"publishOn": "build"
+	},
+	{
+		"id": "hay-feeder",
+		"name": "Hay feeder",
+		"gated": true,
+		"source": "C:\\Vibe Coded Apps\\Horse Chore Systems",
+		"publishOn": "commit",
+		"play": {
+			"label": "Open the 3D workshop",
+			"note": "Needs a mouse and keyboard to fly around.",
+			"picture": "/assets/img/workshop/hay-feeder.webp",
+			"alt": "Hay feeders mounted over wall racks in a barn"
+		}
+	},
+	{
+		"id": "in-fence-feeder",
+		"name": "In-fence feeder",
+		"gated": true,
+		"source": "C:\\Vibe Coded Apps\\In-Fence Feeder",
+		"publishOn": "hand",
+		"play": {
+			"label": "Open the 3D model",
+			"picture": "/assets/img/workshop/in-fence-feeder.webp",
+			"alt": "3D model of a feeder built into a fence panel"
+		}
+	},
+	{
+		"id": "horse-property-finder",
+		"name": "Horse property finder",
+		"gated": true,
+		"source": "C:\\Vibe Coded Apps\\Horse Property Finder\\HorsePropertyFinder",
+		"publishOn": "commit",
+		"play": {
+			"label": "Open the map",
+			"picture": "/assets/img/workshop/horse-property-finder.webp",
+			"alt": "Map of Washington with scored horse properties"
+		}
+	},
+	{
+		"id": "kidtube",
+		"name": "KidTube",
+		"gated": true,
+		"source": "C:\\Vibe Coded Apps\\KidTube\\KidTube",
+		"publishOn": "commit"
+	},
+	{
+		"id": "lemnis-couch",
+		"name": "LemnisCouch",
+		"gated": true,
+		"source": "D:\\CouchCoopLaunchers\\LemnisGateCouch",
+		"publishOn": "build"
+	}
+]

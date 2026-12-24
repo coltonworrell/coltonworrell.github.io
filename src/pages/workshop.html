@@ -1,0 +1,18 @@
+<!--{ "title": "Workshop, Colton Worrell", "description": "A private area of Colton Worrell's website.", "path": "/workshop/", "hidden": true }-->
+<div class="page-head">
+	<h1>Workshop</h1>
+	<p class="lock-screen">This part of the site is for friends and family.</p>
+</div>
+<section class="lock-screen">
+	<form id="passkey-form">
+		<label for="passkey">Passkey</label>
+		<div><input id="passkey" name="passkey" type="password" autocomplete="off" required><button class="button">Open</button></div>
+		<p role="alert"></p>
+	</form>
+	<noscript><p>The workshop needs JavaScript.</p></noscript>
+</section>
+<section class="locked">
+	{{workshop-tabs}}
+	<p class="leave"><button type="button" class="button quiet" id="lock">Lock the workshop</button></p>
+</section>
+<script src="/assets/gate.js"></script>

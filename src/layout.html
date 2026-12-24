@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>{{title}}</title>
+	<meta name="description" content="{{description}}">
+	{{head}}
+	<meta property="og:title" content="{{title}}">
+	<meta property="og:description" content="{{description}}">
+	<meta property="og:type" content="website">
+	<meta property="og:url" content="https://coltonworrell.github.io{{path}}">
+	<meta property="og:image" content="https://coltonworrell.github.io/assets/img/share.jpg">
+	<link rel="icon" href="/assets/img/favicon.png">
+	<link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&display=swap">
+	<link rel="stylesheet" href="/assets/site.css">
+	<script src="/assets/site.js" defer></script>
+</head>
+<body class="{{class}}">
+	<a class="skip" href="#content">Skip to content</a>
+	<header class="top">
+		<a class="name" href="/">Colton Worrell</a>
+		<nav aria-label="Main">
+			<a href="/projects/">Projects</a>
+			<a href="/games/">Games</a>
+			<a href="/workshop/">Workshop</a>
+		</nav>
+	</header>
+	<main id="content">
+{{body}}
+	</main>
+	<footer>
+		<p>Colton Worrell</p>
+		<p><a href="mailto:coltonworrell@outlook.com">coltonworrell@outlook.com</a> <a href="https://github.com/coltonworrell">GitHub</a></p>
+	</footer>
+</body>
+</html>
