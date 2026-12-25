@@ -35,7 +35,7 @@
 	},
 	{
 		"id": "hay-feeder",
-		"name": "Hay feeder",
+		"name": "Horse feeders",
 		"gated": true,
 		"source": "C:\\Vibe Coded Apps\\Horse Chore Systems",
 		"publishOn": "commit",
@@ -43,7 +43,7 @@
 			"label": "Open the 3D workshop",
 			"note": "Needs a mouse and keyboard to fly around.",
 			"picture": "/assets/img/workshop/hay-feeder.webp",
-			"alt": "Hay feeders mounted over wall racks in a barn"
+			"alt": "A hay hopper leaning behind a feeder built into a pasture fence"
 		}
 	},
 	{
