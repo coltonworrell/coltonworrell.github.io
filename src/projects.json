@@ -83,5 +83,12 @@
 		"gated": true,
 		"source": "D:\\CouchCoopLaunchers\\LemnisGateCouch",
 		"publishOn": "build"
+	},
+	{
+		"id": "screen-time",
+		"name": "Screen Time",
+		"gated": true,
+		"source": "C:\\Vibe Coded Apps\\Screen Time\\ScreenTime",
+		"publishOn": "hand"
 	}
 ]
