@@ -93,7 +93,7 @@ const parts = {
 	'project-tabs': () => tabs(projects.filter(isPublic), 'Projects'),
 	'project-cards': () => cards(projects.filter(isPublic)),
 	'workshop-tabs': () => tabs([
-		...projects.filter(({ gated }) => gated),
+		...projects.filter(({ gated, ownTab }) => gated && !ownTab),
 		...projects.filter(({ alsoInWorkshop }) => alsoInWorkshop).map((project) => ({ ...project, text: `${project.id}.workshop.html` })),
 	], 'Workshop'),
 	year: () => String(new Date().getFullYear()),
