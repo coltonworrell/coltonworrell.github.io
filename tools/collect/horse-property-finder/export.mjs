@@ -84,6 +84,8 @@ write('data/app.json', {
 	endpoints: { fema: FEMA_MAPSERVER, whp: WHP_IMAGESERVER, volcHazards: VOLC_HAZARDS, soilWms: SOIL_WMS, nhd: NHD, roads: TIGER_ROADS, useCodes: USE_CODES, taxRate: TAX_RATE_EST },
 	lastRefresh: getSetting('last_refresh'),
 	counts,
+	// The Raspberry Pi relay behind the "Update listings" button (public address; the PC's token stays on the PC).
+	relay: config.relay?.url || null,
 });
 
 // The app's own page, with its server calls answered by server.js and nothing that only works on Colton's PC.
@@ -99,7 +101,7 @@ page('index.html', [
 	['"/vendor/', '"vendor/'],
 	['"/style.css"', '"style.css"'],
 	['  <script type="module" src="/app.js">', '  <script src="server.js"></script>\n  <script type="module" src="app.js">'],
-	['</head>', '  <style>#btnRefresh, #btnAlerts, #btnLog, #btnSettings, #exportCsv { display: none; }</style>\n</head>'],
+	['</head>', `  <style>${config.relay?.url ? '' : '#btnRefresh, '}#btnAlerts, #btnLog, #btnSettings, #exportCsv { display: none; }</style>\n</head>`],
 ]);
 page('app.js', [
 	["'/tiles/terrarium/{z}/{x}/{y}.png'", "'https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png'"],
@@ -113,4 +115,7 @@ page('shared.js', []);
 page('style.css', []);
 cpSync(join(project, 'node_modules', 'leaflet', 'dist'), join(output, 'vendor', 'leaflet'), { recursive: true, filter: (file) => !file.endsWith('.map') && !file.endsWith('-src.js') && !file.endsWith('.esm.js') });
 cpSync(join(dirname(fileURLToPath(import.meta.url)), 'server.js'), join(output, 'server.js'));
+// The address lookup runs in the browser with the app's own lookup code (files with no Node imports).
+for (const file of ['http.js', 'geo-math.js', 'hazard-lookups.js', 'details.js', 'geocode.js', 'states.js', 'poi-core.js']) cpSync(join(copy, 'lib', file), join(output, 'lib', file));
+cpSync(join(dirname(fileURLToPath(import.meta.url)), 'poi.js'), join(output, 'poi.js'));
 process.exit(0);
